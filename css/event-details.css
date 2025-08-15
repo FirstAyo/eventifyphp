@@ -1,0 +1,370 @@
+/* Basic Reset & Body Styles */
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8fafc;
+  color: #333;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Main Content Wrapper */
+.main-content {
+  flex-grow: 1;
+  padding: 1.5rem 1rem;
+}
+
+.event-detail-card {
+  background-color: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .event-detail-card {
+    padding: 2rem;
+  }
+}
+
+.event-detail-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .event-detail-layout {
+    flex-direction: row;
+  }
+}
+
+/* Event Main Information */
+.event-main-info {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .event-main-info {
+    width: 66%;
+  }
+}
+
+.event-banner-image {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+  object-fit: cover;
+  height: 16rem;
+}
+
+@media (min-width: 768px) {
+  .event-banner-image {
+    height: 24rem;
+  }
+}
+
+.event-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #1a202c;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .event-title {
+    font-size: 3rem;
+  }
+}
+
+.event-description {
+  color: #374151;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+.event-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .event-meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.detail-item {
+  font-size: 1rem;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #4f46e5;
+}
+
+.section-heading {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.features-list {
+  list-style: disc;
+  list-style-position: inside;
+  color: #374151;
+  font-size: 1.125rem;
+  margin-bottom: 1.5rem;
+  margin-left: 1rem;
+}
+
+.features-list li {
+  margin-bottom: 0.5rem;
+}
+
+/* Booking Form Sidebar */
+.booking-sidebar {
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+  height: fit-content;
+}
+
+@media (min-width: 1024px) {
+  /* lg */
+  .booking-sidebar {
+    width: 33.333333%;
+  }
+}
+
+.booking-title {
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  display: block;
+  color: #374151;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.form-input {
+  width: 90%;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input.large-input {
+  padding: 0.75rem;
+  font-size: 1.125rem;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.form-hint {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.total-price-display {
+  margin-bottom: 1.5rem;
+  background-color: #e0e7ff;
+  padding: 1rem;
+  border-radius: 6px;
+  border: 1px solid #c7d2fe;
+}
+
+.total-price-label {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #3730a3;
+}
+
+.total-price-value {
+  font-size: 2.25rem;
+  font-weight: bold;
+  color: #4f46e5;
+  margin-top: 0.25rem;
+}
+
+.message-box {
+  margin-bottom: 1rem;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+.message-error {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #ef4444;
+}
+
+.message-text {
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.btn-primary {
+  display: block;
+  background-color: #4f46e5;
+  color: #fff;
+  padding: 0.75rem 0.1rem;
+  border-radius: 6px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #4338ca;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.full-width {
+  width: 100%;
+}
+
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.large-button {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+/* Related Events Section */
+.related-events-section {
+  margin-top: 3rem;
+}
+
+.section-title {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 640px) {
+  .event-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .event-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.event-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+.event-card-image {
+  width: 100%;
+  height: 12rem;
+  object-fit: cover;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.event-card-content {
+  padding: 1.25rem;
+}
+
+.event-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1a202c;
+  margin-bottom: 0.5rem;
+}
+
+.event-card-title a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.event-card-title a:hover {
+  color: #4f46e5;
+}
+
+.event-card-detail {
+  color: #4a5568;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.event-card-detail strong {
+  font-weight: 500;
+}
+
+.event-card-detail:last-of-type {
+  margin-bottom: 0.75rem;
+}
+
+.event-card-price {
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: #4f46e5;
+  margin-bottom: 1rem;
+}

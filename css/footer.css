@@ -1,0 +1,30 @@
+/* Footer Section */
+.main-footer {
+  background-color: #1f2937;
+  color: #fff;
+  padding: 2rem 0;
+  margin-top: 3rem;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.footer-container {
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.footer-link {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #818cf8;
+}

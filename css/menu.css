@@ -1,0 +1,321 @@
+/* Header */
+.main-header {
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.header-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (min-width: 1080px) {
+  .header-container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.site-logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #4f46e5;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.site-logo:hover {
+  color: #3730a3;
+}
+
+/* Desktop Navigation */
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+  position: relative;
+}
+
+@media (max-width: 1080px) {
+  /* Hide desktop nav on small screens */
+  .main-nav {
+    display: none;
+  }
+}
+
+@media (min-width: 1080px) {
+  .main-nav {
+    margin-top: 0;
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+
+.nav-link {
+  color: #4b5563;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: #e0e7ff;
+  color: #4f46e5;
+}
+
+.admin-link {
+  color: #059669;
+  font-weight: 600;
+}
+
+/* Dropdown specific styles */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-toggle {
+  background-color: #4f46e5;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-toggle:hover {
+  background-color: #4338ca;
+}
+
+.dropdown-menu {
+  display: none; /* Hidden by default */
+  position: absolute;
+  background-color: #fff;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+  border-radius: 8px;
+  padding: 0.5rem 0;
+  top: 100%;
+  right: 0;
+  white-space: nowrap;
+}
+
+.dropdown-menu .dropdown-item,
+.dropdown-menu .dropdown-header {
+  color: #4b5563;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  display: block;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #e0e7ff;
+  color: #4f46e5;
+}
+
+.dropdown-menu .dropdown-header {
+  font-weight: 600;
+  color: #1f2937;
+  cursor: default;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 0.5rem;
+}
+
+.dropdown-menu .logout-link {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.dropdown-menu .logout-link:hover {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+/* Show the dropdown menu on hover */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* Hamburger Menu Styles */
+.hamburger-menu {
+  display: none; /* Hidden by default on larger screens */
+  flex-direction: column;
+  justify-content: space-around;
+  width: 30px;
+  height: 25px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 60;
+}
+
+.hamburger-menu:focus {
+  outline: none;
+}
+
+.hamburger-line {
+  width: 100%;
+  height: 3px;
+  background-color: #4f46e5;
+  border-radius: 5px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Show hamburger on small screens */
+@media (max-width: 1080px) {
+  .hamburger-menu {
+    display: flex;
+    position: absolute; /* Position relative to header-container */
+    right: 1rem;
+    top: 1.5rem;
+  }
+  .header-container {
+    position: relative; /* For absolute positioning of hamburger */
+  }
+}
+
+/* Hamburger menu active state (for animation) */
+.hamburger-menu.active .hamburger-line:nth-child(1) {
+  transform: translateY(11px) rotate(45deg);
+}
+
+.hamburger-menu.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-menu.active .hamburger-line:nth-child(3) {
+  transform: translateY(-11px) rotate(-45deg);
+}
+
+/* Mobile Navigation Styles */
+.mobile-nav {
+  display: none; /* Hidden by default */
+  flex-direction: column;
+  background-color: rgba(255, 255, 255);
+  width: 100%;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 1rem 0;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  z-index: 40;
+  overflow-y: auto;
+  max-height: calc(100vh - 70px);
+  transform: translateY(-100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.mobile-nav.active {
+  display: flex;
+  transform: translateY(0);
+}
+
+@media (min-width: 1080px) {
+  /* Hide mobile nav on larger screens */
+  .mobile-nav {
+    display: none !important;
+  }
+}
+
+.mobile-nav-link {
+  color: #4b5563;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  display: block;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.mobile-nav-link:last-of-type {
+  border-bottom: none;
+}
+
+.mobile-nav-link:hover {
+  background-color: #e0e7ff;
+  color: #4f46e5;
+}
+
+.mobile-nav-header {
+  font-weight: 600;
+  color: #1f2937;
+  padding: 0.75rem 1.5rem;
+  cursor: default;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Search Bar */
+.search-bar-wrapper {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+@media (min-width: 1080px) {
+  .search-bar-wrapper {
+    width: auto;
+    margin-top: 0;
+  }
+}
+
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.search-input {
+  flex-grow: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.search-button {
+  background-color: #4f46e5;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.search-button:hover {
+  background-color: #4338ca;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
